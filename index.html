@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chinnagireddy Saroja — Portfolio & Resume</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg1:#dbeafe;
+    --bg2:#eff6ff;
+    --primary:#2563eb;
+    --accent:#f97316;
+    --muted:#475569;
+    --card:#ffffff;
+    --glass: rgba(255,255,255,0.85);
+    --maxw:980px;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family:"Poppins",sans-serif;
+    background: linear-gradient(135deg,var(--bg1),var(--bg2));
+    color:#0f172a;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .container{
+    max-width:var(--maxw);
+    margin:36px auto;
+    background:var(--card);
+    border-radius:16px;
+    box-shadow:0 16px 50px rgba(8,25,73,0.08);
+    padding:28px;
+    position:relative;
+  }
+
+  /* header */
+  .header{display:flex;gap:24px;align-items:center;padding-bottom:16px;border-bottom:1px solid rgba(15,23,42,0.08)}
+  .profile{width:150px;height:150px;border-radius:50%;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,0.1);border:5px solid #fff;animation:float 3s ease-in-out infinite;background:linear-gradient(180deg,#fff,#f7fbff);display:flex;align-items:center;justify-content:center}
+  @keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-8px)}100%{transform:translateY(0)}}
+  .profile img{width:100%;height:100%;object-fit:cover}
+  .head-info{flex:1}
+  h1{margin:0;font-size:28px}
+  .role{color:var(--muted);margin-top:6px;font-weight:600}
+
+  /* actions */
+  .actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+  .btn{padding:10px 14px;border-radius:10px;color:#fff;text-decoration:none;font-weight:700;transition:.25s;display:inline-flex;align-items:center;gap:8px}
+  .btn:hover{transform:translateY(-5px)}
+  .email{background:linear-gradient(90deg,var(--primary),#3b82f6)}
+  .resume{background:linear-gradient(90deg,#10b981,var(--accent))}
+  .linkedin{background:#0a66c2}
+  .github{background:#111}
+
+  /* layout */
+  .content{display:grid;grid-template-columns:1fr 320px;gap:24px;margin-top:30px}
+  @media(max-width:950px){.content{grid-template-columns:1fr}}
+
+  .section{margin-bottom:24px}
+  .section h2{font-size:20px;margin:0 0 10px;border-left:4px solid var(--primary);padding-left:10px}
+  .card{background:linear-gradient(180deg,#ffffff, #fafafa);padding:14px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.05)}
+  .project{margin-bottom:12px}
+  .meta{margin-top:4px;color:var(--muted);font-size:14px}
+
+  .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+  .skill{background:#eef2ff;padding:8px 10px;border-radius:20px;font-size:13px;font-weight:600;color:#1e293b}
+
+  /* contact sidebar */
+  .contact-sidebar{position:relative;top:0;right:0}
+  .contact-card{padding:18px;border-radius:12px;background:linear-gradient(180deg,#ffffff,#fbfdff);box-shadow:0 12px 30px rgba(8,25,73,0.06);border:1px solid rgba(37,99,235,0.06)}
+  .contact-card h3{margin:0 0 8px}
+  .contact-card p{margin:6px 0;color:var(--muted);line-height:1.5}
+  .contact-small{font-size:14px;color:#334155}
+
+  .project-actions{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+  .btn-outline{padding:8px 12px;border-radius:10px;border:1px solid rgba(10,30,60,0.08);text-decoration:none;color:var(--primary);font-weight:700;background:transparent;display:inline-flex;align-items:center;gap:8px}
+  .btn-outline:hover{background:rgba(37,99,235,0.06)}
+
+  .badge{display:inline-block;background:#eef2ff;color:var(--primary);padding:6px 10px;border-radius:999px;font-weight:700;font-size:13px}
+
+  .fade-up{opacity:0;transform:translateY(12px);transition:.6s}
+  .fade-up.show{opacity:1;transform:translateY(0)}
+
+  .footer{text-align:center;margin-top:28px;color:var(--muted);font-size:14px}
+
+  /* responsive */
+  @media (max-width:520px){.profile{width:120px;height:120px}h1{font-size:22px}}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- header -->
+  <div class="header">
+    <div class="profile" id="photoWrap" title="Click to animate">
+      <img id="profileImg" src="profile.jpg" alt="Profile photo of Chinnagireddy Saroja" onerror="this.src='https://via.placeholder.com/160?text=Photo'"/>
+    </div>
+
+    <div class="head-info">
+      <h1>Chinnagireddy Saroja</h1>
+      <div class="role">Aspiring Full Stack Developer</div>
+
+      <div class="actions">
+        <a class="btn email" href="mailto:csarojareddy31@gmail.com" title="Email">✉ Email</a>
+        <a class="btn resume" href="resume.pdf" download="Chinnagireddy_Saroja_Resume.pdf" title="Download resume">📄 Resume</a>
+        <a class="btn linkedin" href="https://www.linkedin.com/in/saroja-chinnagireddy-0737a62a0" target="_blank" rel="noopener" title="LinkedIn">🔗 LinkedIn</a>
+        <a id="githubBtn" class="btn github" href="https://github.com/sarojareddy31/online-course-recommendation-system" target="_blank" rel="noopener" title="GitHub">🐱 GitHub</a>
+      </div>
+
+      <div style="margin-top:10px;font-size:13px;color:var(--muted)">
+        Bengaluru, Karnataka • Willing to relocate
+      </div>
+    </div>
+  </div>
+
+  <!-- content -->
+  <div class="content">
+
+    <!-- left -->
+    <div class="main-col">
+
+      <!-- About -->
+      <div class="section fade-up">
+        <h2>About</h2>
+        <div class="card">
+          <p>
+            B.Tech Computer Science student experienced in web development and basic machine learning concepts.
+            Comfortable with Java, HTML, CSS, Bootstrap, JavaScript and MySQL. Built an Online Course Recommendation System
+            using Python and simple ML techniques. Quick learner, team player, and motivated to work on real-world projects.
+          </p>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div class="section fade-up">
+        <h2>Projects</h2>
+        <div class="card">
+
+          <div class="project">
+            <strong>Online Course Recommendation System</strong>
+            <div class="meta">Technologies: Python, HTML, CSS, JavaScript, MySQL • ML: content-based & collaborative filtering (basic)</div>
+            <p class="meta" style="margin-top:8px">
+              Developed a recommendation engine to suggest online courses based on user preferences and learning history.
+              Implemented basic collaborative and content-based filtering, data pre-processing, and a lightweight frontend to display suggestions.
+            </p>
+            <div class="project-actions">
+              <a class="btn-outline" id="repoLink" href="https://github.com/sarojareddy31/online-course-recommendation-system" target="_blank" rel="noopener">
+                <!-- GitHub svg icon -->
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="vertical-align:middle"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.42 2.87 8.17 6.84 9.5.5.09.68-.22.68-.5 0-.25-.01-.91-.01-1.78-2.78.61-3.37-1.17-3.37-1.17-.45-1.15-1.11-1.45-1.11-1.45-.91-.62.07-.61.07-.61 1.01.07 1.55 1.04 1.55 1.04.9 1.54 2.36 1.1 2.94.84.09-.66.35-1.1.63-1.35-2.22-.25-4.56-1.11-4.56-4.95 0-1.1.39-2 .1-2.7 0 0 .84-.27 2.75 1.03A9.6 9.6 0 0112 7.5a9.6 9.6 0 012.5.34c1.9-1.3 2.75-1.03 2.75-1.03.5.9.18 1.6.09 1.78.06.43.1.89.1 1.63 0 3.86-2.34 4.7-4.57 4.95.36.32.68.96.68 1.93 0 1.4-.01 2.52-.01 2.86 0 .28.18.6.69.5A10 10 0 0022 12c0-5.52-4.48-10-10-10z" fill="currentColor"/></svg>
+                View project on GitHub
+              </a>
+              <a class="btn-outline" href="https://github.com/sarojareddy31?tab=repositories" target="_blank" rel="noopener">See all GitHub repos</a>
+            </div>
+          </div>
+
+          <div class="project">
+            <strong>Portfolio Website</strong>
+            <div class="meta">Technologies: HTML, CSS, JavaScript, Bootstrap</div>
+            <p class="meta" style="margin-top:8px">
+              Created a responsive portfolio website to showcase projects, education, certifications, and contact information with smooth animations and a clear layout.
+            </p>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Internship -->
+      <div class="section fade-up">
+        <h2>Internship</h2>
+        <div class="card">
+          <strong>Zscaler — Virtual Internship</strong>
+          <p class="meta" style="margin-top:8px">
+            Cloud security fundamentals and hands-on lab tasks. Gained exposure to practical security workflows and virtual exercises.
+          </p>
+        </div>
+      </div>
+
+      <!-- Certifications -->
+      <div class="section fade-up">
+        <h2>Certifications</h2>
+        <div class="card">
+          <ul style="margin:0;padding-left:18px">
+            <li>Full Stack Web Developer — TAP Academy</li>
+            <li>AWS Academy Cloud Foundations — Virtual Internship (Completed 2023)</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- right: contact + education + skills condensed -->
+    <aside class="contact-sidebar fade-up">
+
+      <div class="contact-card">
+        <h3>Contact</h3>
+        <p class="contact-small"><strong>Email:</strong><br>
+          <a href="mailto:csarojareddy31@gmail.com">csarojareddy31@gmail.com</a></p>
+
+        <p class="contact-small"><strong>Phone:</strong><br>+91 8309012414</p>
+
+        <p class="contact-small"><strong>LinkedIn:</strong><br>
+          <a href="https://www.linkedin.com/in/saroja-chinnagireddy-0737a62a0" target="_blank" rel="noopener">linkedin.com/in/saroja-chinnagireddy-0737a62a0</a>
+        </p>
+
+        <p class="contact-small"><strong>Location:</strong><br>Bengaluru, Karnataka (Willing to relocate)</p>
+      </div>
+
+      <div style="height:14px"></div>
+
+      <div class="card" style="margin-top:12px">
+        <h3>Education</h3>
+        <p style="margin:6px 0"><strong>Dr. KV Subba Reddy Institute of Technology</strong><br>B.Tech — CSE (2021 – 2025)<br><span class="meta">CGPA: 8.0</span></p>
+
+        <p style="margin:6px 0"><strong>Sri Chaitanya Junior College</strong><br>Intermediate — MPC (2019 – 2021)<br><span class="meta">CGPA: 8.3</span></p>
+
+        <p style="margin:6px 0"><strong>PCMR (EM) School</strong><br>SSC (2018 – 2019)<br><span class="meta">CGPA: 9.7</span></p>
+      </div>
+
+      <div style="height:14px"></div>
+
+      <div class="card" style="margin-top:12px">
+        <h3>Skills</h3>
+        <div class="skills" style="margin-top:8px">
+          <span class="skill">Java</span>
+          <span class="skill">JavaScript</span>
+          <span class="skill">HTML</span>
+          <span class="skill">CSS</span>
+          <span class="skill">Bootstrap</span>
+          <span class="skill">Spring (Basics)</span>
+          <span class="skill">Hibernate (Basics)</span>
+          <span class="skill">MySQL</span>
+          <span class="skill">Git</span>
+          <span class="skill">Basic ML (Python)</span>
+        </div>
+
+        <div style="margin-top:10px">
+          <strong>Core Concepts</strong>
+          <p class="meta" style="margin-top:6px">OOP, Collections, Exception Handling, Multithreading, SDLC principles</p>
+        </div>
+      </div>
+
+      <div style="height:14px"></div>
+
+      <div class="card" style="margin-top:12px">
+        <h3>Personal Skills</h3>
+        <ul style="margin:6px 0 0;padding-left:18px">
+          <li>Quick learner</li>
+          <li>Problem solving</li>
+          <li>Team collaboration</li>
+          <li>Adaptable</li>
+        </ul>
+
+        <h3 style="margin-top:12px">Interests</h3>
+        <p class="meta">Web development · Learning new tech · Building projects · Watching movies</p>
+      </div>
+
+    </aside>
+
+  </div>
+
+  <div class="footer fade-up">© <span id="year"></span> Chinnagireddy Saroja</div>
+
+</div>
+
+<script>
+  // set year
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(en => {
+      if (en.isIntersecting) {
+        en.target.classList.add('show');
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach((el, i) => {
+    el.style.transitionDelay = (i * 80) + 'ms';
+    io.observe(el);
+  });
+
+  // micro animation on profile click
+  const photoWrap = document.getElementById('photoWrap');
+  if (photoWrap) {
+    photoWrap.addEventListener('click', () => {
+      photoWrap.animate([
+        { transform: 'translateY(0) scale(1)' },
+        { transform: 'translateY(-6px) scale(1.04)' },
+        { transform: 'translateY(0) scale(1)' }
+      ], { duration: 420, easing: 'ease-out' });
+    });
+  }
+
+  // GitHub button highlight
+  const gh = document.getElementById('githubBtn');
+  if (gh) {
+    gh.addEventListener('mouseover', () => gh.style.boxShadow = '0 12px 30px rgba(0,0,0,0.12)');
+    gh.addEventListener('mouseout', () => gh.style.boxShadow = 'none');
+  }
+
+  // Accessibility: allow Enter on anchors
+  document.querySelectorAll('a').forEach(a => {
+    a.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') a.click();
+    });
+  });
+</script>
+</body>
+</html>
